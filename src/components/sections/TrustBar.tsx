@@ -2,106 +2,132 @@
 
 import { motion } from "framer-motion";
 import AnimatedCounter from "../ui/AnimatedCounter";
-import { Building2, ShoppingBag, ShieldCheck, Headphones } from "lucide-react";
+import {
+  Building2,
+  Headphones,
+  ShieldCheck,
+  Receipt,
+  MapPin,
+} from "lucide-react";
 
-const stats = [
-  { 
-    id: 1, 
-    value: 1500, 
-    suffix: "+", 
-    label: "Active Tenants", 
-    icon: <Building2 size={20} className="text-blue-500 mb-2" />,
-    color: "from-blue-500 to-blue-700"
+type Live = { shops: number } | null;
+
+const highlights = [
+  {
+    icon: Headphones,
+    title: "24/7 Support",
+    desc: "Local help, any time you need it",
+    iconStyle: "bg-amber-50 text-amber-600 ring-amber-100",
   },
-  { 
-    id: 2, 
-    value: 50000, 
-    suffix: "+", 
-    label: "Daily Transactions", 
-    icon: <ShoppingBag size={20} className="text-emerald-500 mb-2" />,
-    color: "from-emerald-500 to-emerald-700"
+  {
+    icon: Receipt,
+    title: "LKR Ready",
+    desc: "Built for Sri Lankan billing and tax",
+    iconStyle: "bg-emerald-50 text-emerald-600 ring-emerald-100",
   },
-  { 
-    id: 3, 
-    value: 99, 
-    suffix: ".9%", 
-    label: "Uptime SLA", 
-    icon: <ShieldCheck size={20} className="text-purple-500 mb-2" />,
-    color: "from-purple-500 to-purple-700"
+  {
+    icon: ShieldCheck,
+    title: "Secure Data",
+    desc: "Your shop data stays private and protected",
+    iconStyle: "bg-purple-50 text-purple-600 ring-purple-100",
   },
-  { 
-    id: 4, 
-    value: 24, 
-    suffix: "/7", 
-    label: "Local Support", 
-    icon: <Headphones size={20} className="text-amber-500 mb-2" />,
-    color: "from-amber-500 to-amber-700"
+  {
+    icon: MapPin,
+    title: "Made in Sri Lanka",
+    desc: "Designed for local businesses",
+    iconStyle: "bg-rose-50 text-rose-600 ring-rose-100",
   },
 ];
 
-// Production-grade typography for Sri Lankan business type representations
-const trustLogos = [
-  { name: "SuperMart Plus", style: "font-black tracking-tighter text-slate-800" },
-  { name: "FreshPharm.", style: "font-bold font-serif text-emerald-900 tracking-tight" },
-  { name: "KANDY TEXTILES", style: "font-black uppercase tracking-widest text-slate-700 text-sm" },
-  { name: "IslandEats", style: "font-extrabold italic text-amber-600 tracking-tight" },
-  { name: "TechZone", style: "font-mono font-bold text-blue-800 tracking-tighter" },
-];
-
-export default function TrustBar() {
+export default function TrustBar({ live }: { live: Live }) {
   return (
-    <section className="relative w-full py-16 bg-slate-50 overflow-hidden border-b border-slate-100">
-      
-      {/* Subtle Background Elements */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-      
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
-        {/* ━━━ ROW 1: ANIMATED STATS ━━━ */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-16">
-          {stats.map((stat, i) => (
-            <motion.div 
-              key={stat.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="flex flex-col items-center text-center"
-            >
-              {stat.icon}
-              <h3 className={`text-4xl md:text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r ${stat.color} mb-1`}>
-                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-              </h3>
-              <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">
-                {stat.label}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+    <section className="relative w-full py-16 md:py-20 bg-slate-50 overflow-hidden border-b border-slate-100">
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
 
-        {/* ━━━ ROW 2: LOCAL TRUSTED LOGOS ━━━ */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="pt-10 border-t border-slate-200/60"
-        >
-          <p className="text-center text-sm font-semibold text-slate-400 mb-8 uppercase tracking-widest">
-            Trusted by businesses across Sri Lanka
-          </p>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-700">
-            {trustLogos.map((logo, index) => (
-              <div 
-                key={index} 
-                className={`text-xl md:text-2xl opacity-70 hover:opacity-100 hover:scale-105 transition-all duration-300 cursor-pointer ${logo.style}`}
-              >
-                {logo.name}
+      <div
+        className={`max-w-7xl mx-auto px-6 relative z-10 grid gap-6 ${
+          live ? "lg:grid-cols-5" : "grid-cols-1"
+        }`}
+      >
+        {/* LEFT: LIVE SHOP COUNT (hidden if backend is unreachable) */}
+        {live && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-2 relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 p-8 md:p-10 text-white shadow-2xl shadow-blue-900/20 ring-1 ring-white/10 flex flex-col justify-between min-h-[320px]"
+          >
+            {/* Glow effects */}
+            <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-500/30 blur-3xl" />
+            <div className="absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:28px_28px]" />
+
+            {/* Top row */}
+            <div className="relative flex items-center justify-between">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur">
+                <Building2 size={24} className="text-blue-300" />
               </div>
-            ))}
-          </div>
-        </motion.div>
+              <div className="flex items-center gap-2 rounded-full bg-emerald-400/10 px-3 py-1.5 ring-1 ring-emerald-400/30">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-widest text-emerald-300">
+                  Live
+                </span>
+              </div>
+            </div>
 
+            {/* Count */}
+            <div className="relative mt-10">
+              <h3 className="text-7xl md:text-8xl font-black leading-none tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white to-blue-300">
+                <AnimatedCounter value={live.shops} suffix="" />
+              </h3>
+              <p className="mt-4 text-sm font-bold uppercase tracking-[0.2em] text-blue-200">
+                {live.shops === 1 ? "Registered Shop" : "Registered Shops"}
+              </p>
+              <p className="mt-2 text-sm text-slate-400 max-w-xs">
+                Businesses running on NexiaCore across Sri Lanka.
+              </p>
+            </div>
+          </motion.div>
+        )}
+
+        {/* RIGHT: TRUST HIGHLIGHTS */}
+        <div
+          className={`grid gap-5 ${
+            live
+              ? "lg:col-span-3 grid-cols-1 sm:grid-cols-2"
+              : "grid-cols-2 md:grid-cols-4"
+          }`}
+        >
+          {highlights.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
+                className="group relative rounded-3xl bg-white p-7 ring-1 ring-slate-200/70 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60 hover:ring-slate-300 flex flex-col justify-center"
+              >
+                <div
+                  className={`mb-5 flex h-12 w-12 items-center justify-center rounded-2xl ring-1 transition-transform duration-300 group-hover:scale-110 ${item.iconStyle}`}
+                >
+                  <Icon size={22} />
+                </div>
+                <h4 className="text-lg font-bold text-slate-900 mb-1.5">
+                  {item.title}
+                </h4>
+                <p className="text-sm leading-relaxed text-slate-500">
+                  {item.desc}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
