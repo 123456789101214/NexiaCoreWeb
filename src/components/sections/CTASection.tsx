@@ -35,12 +35,14 @@ export default function CTASection() {
           >
             Start Free Trial <ArrowRight size={18} />
           </Link>
-          <Link 
-            href="#demo"
+          <a 
+            href="https://wa.me/94773205206?text=Hello%20NexiaCore%2C%20I%20would%20like%20to%20see%20a%20demo."
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-full sm:w-auto px-8 py-4 bg-transparent border border-blue-300 text-white rounded-full font-bold text-base hover:bg-blue-500/30 transition-colors"
           >
             Book a Demo
-          </Link>
+          </a>
         </motion.div>
 
         <motion.div 

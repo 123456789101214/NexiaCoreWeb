@@ -15,8 +15,8 @@ type Live = { shops: number } | null;
 const highlights = [
   {
     icon: Headphones,
-    title: "24/7 Support",
-    desc: "Local help, any time you need it",
+    title: "Local Support",
+    desc: "Talk directly to the people who build NexiaCore",
     iconStyle: "bg-amber-50 text-amber-600 ring-amber-100",
   },
   {

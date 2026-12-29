@@ -33,42 +33,6 @@ export const policyData = {
       </div>
     ),
   },
-  privacy: {
-    title: "Privacy Policy",
-    lastUpdated: "October 2026",
-    content: (
-      <div className="space-y-6 text-slate-300 text-sm leading-relaxed">
-        <section>
-          <h4 className="text-white font-semibold text-base mb-2">Information We Collect</h4>
-          <p className="mb-2">
-            At NodeXstack Software Solutions (https://www.nexiacore.shop), we collect specific personal and business information necessary to provision and maintain your B2B software services. This includes:
-          </p>
-          <ul className="list-disc pl-5 space-y-2">
-            <li><strong className="text-white font-medium">Business Identification:</strong> Owner name, registered business name, email address, and contact numbers provided during the NexiaCore registration process.</li>
-            <li><strong className="text-white font-medium">Billing Information:</strong> Payment details required to process subscriptions. Note: All secure payment data is handled directly by our trusted third-party payment processor, PayHere. We do not store your credit card or bank credentials on our servers.</li>
-            <li><strong className="text-white font-medium">System Usage Data:</strong> Diagnostic and usage metrics collected automatically to ensure the security, stability, and performance of your cloud-based POS and Inventory Management system.</li>
-          </ul>
-        </section>
-
-        <section>
-          <h4 className="text-white font-semibold text-base mb-2">Use of Information</h4>
-          <p className="mb-2">We utilize your data exclusively to:</p>
-          <ul className="list-disc pl-5 space-y-2">
-            <li>Instantly provision and activate your NexiaCore Pro or Enterprise license upon payment verification.</li>
-            <li>Provide technical support, system updates, and account management services.</li>
-            <li>Maintain the security of your retail data and prevent unauthorized access.</li>
-          </ul>
-        </section>
-
-        <section>
-          <h4 className="text-white font-semibold text-base mb-2">Information Sharing & Security</h4>
-          <p>
-            We do not sell, trade, or transfer your business data to outside parties. We implement enterprise-grade security measures to protect your inventory and sales data. Information is only shared with trusted service providers (like PayHere) strictly for the purpose of facilitating your SaaS subscription.
-          </p>
-        </section>
-      </div>
-    ),
-  },
   terms: {
     title: "Terms and Conditions",
     lastUpdated: "October 2026",

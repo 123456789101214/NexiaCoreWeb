@@ -19,7 +19,7 @@ export default function Solutions() {
         </div>
 
         {/* Mobile: Horizontal Scroll, Desktop: Grid */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar md:grid md:grid-cols-3 gap-4 md:gap-6 pb-8 md:pb-0 -mx-6 px-6 md:mx-0 md:px-0">
+        <div className="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar md:grid md:grid-cols-2 gap-4 md:gap-6 pb-8 md:pb-0 -mx-6 px-6 md:mx-0 md:px-0">
           {SOLUTIONS.map((solution, i) => (
             <motion.div 
               key={i}

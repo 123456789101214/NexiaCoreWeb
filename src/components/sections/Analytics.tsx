@@ -8,7 +8,7 @@ const FEATURES = [
   { icon: <DollarSign size={18} />, text: "Profit vs revenue comparison in LKR" },
   { icon: <TrendingUp size={18} />, text: "Top selling products and categories" },
   { icon: <LineChart size={18} />, text: "Stock forecast (7 days ahead)" },
-  { icon: <AlertTriangle size={18} />, text: "Automated low stock alerts to your phone" },
+  { icon: <AlertTriangle size={18} />, text: "Low stock alerts on your dashboard" },
 ];
 
 export default function Analytics() {

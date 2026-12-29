@@ -1,14 +1,11 @@
 // src/components/hero/Hero.tsx
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, PlayCircle, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 // Components
 import HeroDashboard from "./HeroDashboard";
-import { Button } from "../ui/button";
-import VideoModal from "../ui/VideoModal";
 import MagneticButton from "../ui/MagneticButton";
 import { ShimmerButton } from "../ui/ShimmerButton";
 import { AnimatedGradientBadge } from "../ui/AnimatedGradientBadge";
@@ -17,8 +14,6 @@ import { SmoothTextAnimate } from "../ui/SmoothTextAnimate";
 import { Particles } from "../ui/Particles";
 
 export default function Hero() {
-  const [isVideoOpen, setIsVideoOpen] = useState(false);
-
   return (
     <section
       id="about"
@@ -135,21 +130,6 @@ export default function Hero() {
                   </span>
                 </ShimmerButton>
               </MagneticButton>
-
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full sm:w-auto"
-              >
-                <Button
-                  onClick={() => setIsVideoOpen(true)}
-                  variant="ghost"
-                  size="lg"
-                  className="w-full sm:w-auto h-14 px-8 rounded-full font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50 cursor-pointer border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
-                >
-                  <PlayCircle className="mr-2 h-5 w-5" /> Watch Demo
-                </Button>
-              </motion.div>
             </motion.div>
 
             {/* Trust Indicators */}
@@ -194,13 +174,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      {/* ━━━ CINEMATIC VIDEO MODAL ━━━ */}
-      <VideoModal
-        isOpen={isVideoOpen}
-        onClose={() => setIsVideoOpen(false)}
-        videoSrc="https://assets.mixkit.co/videos/preview/mixkit-financial-trading-dashboard-on-a-monitor-screen-40010-large.mp4"
-      />
     </section>
   );
 }

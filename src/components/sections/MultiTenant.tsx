@@ -17,7 +17,7 @@ export default function MultiTenant() {
             <span className="text-slate-400 font-medium">SaaS-level scale.</span>
           </h3>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Every shop is a completely separate tenant. Zero data leakage. Zero cross-contamination. Bank-level data isolation built for modern Sri Lankan chains.
+            Every shop has its own private space. The system checks every request, so one shop cannot see the data of another.
           </p>
         </div>
 
@@ -68,11 +68,11 @@ export default function MultiTenant() {
         {/* ━━━ TECHNICAL TRUST SIGNALS (Customer-Friendly Update) ━━━ */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6 border-t border-slate-800 pt-12">
           {[
-            { icon: <Database size={16} />, text: "Isolated Cloud Databases" },
-            { icon: <Lock size={16} />, text: "Bank-Level Data Security" },
+            { icon: <Database size={16} />, text: "Separate Data for Every Shop" },
+            { icon: <Lock size={16} />, text: "Private Shop Data" },
             { icon: <ShieldCheck size={16} />, text: "Strict Access Control" },
             { icon: <Server size={16} />, text: "Runs on Cloud Servers" },
-            { icon: <Lock size={16} />, text: "End-to-End Encryption" }
+            { icon: <Lock size={16} />, text: "Encrypted Connection" }
           ].map((item, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 + (i * 0.1) }} className="flex flex-col items-center justify-center text-center p-4 bg-slate-800/50 rounded-2xl border border-slate-700/50 hover:bg-slate-800 transition-colors cursor-default">
               <div className="text-emerald-400 mb-2">{item.icon}</div>

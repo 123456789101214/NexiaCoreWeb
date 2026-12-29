@@ -37,7 +37,7 @@ const GithubIcon = () => (
 
 export default function Footer() {
 
-  type PolicyKey = 'privacy' | 'terms' | 'refund';
+  type PolicyKey = 'terms' | 'refund';
   // State to track which legal modal is currently open
   const [activeModal, setActiveModal] = useState<PolicyKey | null>(null);
 
@@ -89,7 +89,7 @@ export default function Footer() {
                 <li><Link href="#" className="hover:text-white transition-colors">About Us</Link></li>
                 <li><Link href="#" className="hover:text-white transition-colors">Blog</Link></li>
                 <li><Link href="#" className="hover:text-white transition-colors">Careers</Link></li>
-                <li><Link href="#" className="hover:text-white transition-colors">Contact</Link></li>
+                <li><a href="https://wa.me/94773205206?text=Hello%20NexiaCore%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Contact</a></li>
               </ul>
             </div>
 
@@ -98,9 +98,10 @@ export default function Footer() {
               <h4 className="font-bold text-white mb-4">Legal</h4>
               <ul className="space-y-3 text-sm text-slate-400 flex flex-col items-start">
                 <li>
-                  <button onClick={() => openModal('privacy')} className="hover:text-white transition-colors text-left">
+                  {/* One privacy notice for the website and the system, kept up to date in the POS project */}
+                  <a href="https://app.nexiacore.shop/privacy" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
                     Privacy Policy
-                  </button>
+                  </a>
                 </li>
                 <li>
                   <button onClick={() => openModal('terms')} className="hover:text-white transition-colors text-left">
