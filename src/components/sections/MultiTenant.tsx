@@ -71,7 +71,7 @@ export default function MultiTenant() {
             { icon: <Database size={16} />, text: "Isolated Cloud Databases" },
             { icon: <Lock size={16} />, text: "Bank-Level Data Security" },
             { icon: <ShieldCheck size={16} />, text: "Strict Access Control" },
-            { icon: <Server size={16} />, text: "99.9% Server Uptime" },
+            { icon: <Server size={16} />, text: "Runs on Cloud Servers" },
             { icon: <Lock size={16} />, text: "End-to-End Encryption" }
           ].map((item, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 + (i * 0.1) }} className="flex flex-col items-center justify-center text-center p-4 bg-slate-800/50 rounded-2xl border border-slate-700/50 hover:bg-slate-800 transition-colors cursor-default">

@@ -57,7 +57,7 @@ const COMPARISON_FEATURES: ComparisonFeature[] = [
   },
   {
     name: "Offline POS (PWA)",
-    values: { free: false, starter: false, pro: true, enterprise: true },
+    values: { free: false, starter: true, pro: true, enterprise: true },
   },
   {
     name: "Smart Expiry Alerts",

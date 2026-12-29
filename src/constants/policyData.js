@@ -109,7 +109,7 @@ export const policyData = {
         <section>
           <h4 className="text-white font-semibold text-base mb-2">5. Service Availability and Limitation of Liability</h4>
           <p>
-            While we strive for 99.9% uptime, NexiaCore is a cloud-hosted platform dependent on external web infrastructure. NodeXstack Software Solutions shall not be held liable for indirect, incidental, or consequential damages—including loss of profits or inventory data discrepancies—arising from temporary service interruptions or internet connectivity failures at your retail location.
+            While we work to keep the service available, NexiaCore is a cloud-hosted platform dependent on external web infrastructure. NodeXstack Software Solutions shall not be held liable for indirect, incidental, or consequential damages—including loss of profits or inventory data discrepancies—arising from temporary service interruptions or internet connectivity failures at your retail location.
           </p>
         </section>
       </div>

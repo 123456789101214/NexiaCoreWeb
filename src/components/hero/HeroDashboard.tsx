@@ -268,7 +268,7 @@ export default function HeroDashboard() {
                       <div className="px-4 py-2 flex justify-between items-center border-b border-slate-800 bg-slate-900/50 z-10">
                         <div>
                           <h2 className="text-[11px] font-black text-white tracking-tight">Island-Wide Network</h2>
-                          <p className="text-slate-400 text-[8px] font-medium mt-0.5">Real-time sync across all 9 provinces</p>
+                          <p className="text-slate-400 text-[8px] font-medium mt-0.5">Works anywhere in Sri Lanka</p>
                         </div>
                         <div className="flex items-center gap-1 bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-md font-bold text-[8px] border border-emerald-500/30">
                           <div className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"></div> Live Nodes
@@ -280,8 +280,8 @@ export default function HeroDashboard() {
 
                         <div className="w-1/3 border-r border-slate-800 bg-slate-900/80 backdrop-blur-md z-10 flex flex-col p-3 gap-3">
                           <div>
-                            <div className="text-[7px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">Active Tenants</div>
-                            <div className="text-sm font-black text-white">1,500+</div>
+                            <div className="text-[7px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">Provinces</div>
+                            <div className="text-sm font-black text-white">All 9</div>
                           </div>
                           <div>
                             <div className="text-[7px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">Data Latency</div>

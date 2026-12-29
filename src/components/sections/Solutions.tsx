@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ShoppingCart, Pill, Shirt, Utensils } from "lucide-react";
 import GlowCard from "../ui/GlowCard";
 
 import { SOLUTIONS } from "../../data/solutions";
@@ -20,7 +19,7 @@ export default function Solutions() {
         </div>
 
         {/* Mobile: Horizontal Scroll, Desktop: Grid */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 pb-8 md:pb-0 -mx-6 px-6 md:mx-0 md:px-0">
+        <div className="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar md:grid md:grid-cols-3 gap-4 md:gap-6 pb-8 md:pb-0 -mx-6 px-6 md:mx-0 md:px-0">
           {SOLUTIONS.map((solution, i) => (
             <motion.div 
               key={i}
@@ -28,7 +27,7 @@ export default function Solutions() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="min-w-[280px] w-full snap-start"
+              className="min-w-[280px] w-full snap-start md:min-w-0"
             >
               <GlowCard className={`h-full p-8 flex flex-col group cursor-default transition-colors duration-300 ${solution.bg}`}>
                 <div className="w-14 h-14 rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">

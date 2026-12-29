@@ -19,11 +19,10 @@ const geistMono = Geist_Mono({
 // Unicorn-Level SEO Metadata (Sri Lankan Context)
 export const metadata: Metadata = {
   title: "NexiaCore — Smart POS SaaS for Sri Lanka | Cloud POS System",
-  description: "Cloud-based Point of Sale system for supermarkets, pharmacies, and retail shops in Sri Lanka. Real-time analytics, multi-tenant, free 14-day trial. Trusted by 1,500+ businesses.",
+  description: "Cloud-based Point of Sale system for supermarkets and retail shops in Sri Lanka. Stock, customer credit, reports and offline selling. Free 14-day trial.",
   keywords: [
     "POS system Sri Lanka",
     "supermarket software",
-    "pharmacy POS",
     "retail management",
     "NexiaCore",
     "cloud POS",
@@ -38,7 +37,7 @@ export const metadata: Metadata = {
     locale: "en_LK",
     url: "https://nexiacore.shop",
     title: "NexiaCore — Smart POS SaaS for Sri Lanka",
-    description: "Cloud-based Point of Sale system for supermarkets, pharmacies, and retail shops in Sri Lanka. Free 14-day trial.",
+    description: "Cloud-based Point of Sale system for supermarkets and retail shops in Sri Lanka. Free 14-day trial.",
     siteName: "NexiaCore",
   },
   twitter: {

@@ -1,4 +1,4 @@
-import { ShoppingCart, Pill, Shirt, Utensils } from "lucide-react";
+import { ShoppingCart, Shirt, Utensils } from "lucide-react";
 
 export const SOLUTIONS = [
   {
@@ -7,13 +7,6 @@ export const SOLUTIONS = [
     title: "Supermarkets",
     features: ["GRN management", "Bulk pricing", "Expiry tracking", "Cashier terminals", "Supplier balances"],
     bg: "bg-blue-50/50 hover:border-blue-200"
-  },
-  {
-    icon: Pill,
-    iconColor: "text-emerald-500",
-    title: "Pharmacies",
-    features: ["Expiry alerts", "Medication stock tracking", "Customer credit accounts", "Supplier management"],
-    bg: "bg-emerald-50/50 hover:border-emerald-200"
   },
   {
     icon: Shirt,

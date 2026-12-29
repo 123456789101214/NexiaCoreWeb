@@ -86,7 +86,7 @@ export const FALLBACK_PLANS: Plan[] = [
       { text: "Basic POS & GRN", included: true },
       { text: "Unlimited Customer Credit (Naya Potha)", included: true },
       { text: "Email & WhatsApp Support", included: true },
-      { text: "Offline POS (PWA)", included: false },
+      { text: "Offline POS (PWA)", included: true },
       { text: "Smart Expiry Alerts", included: false },
       { text: "Full Analytics Dashboard", included: false },
     ],

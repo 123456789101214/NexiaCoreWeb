@@ -22,7 +22,7 @@ export default function CTASection() {
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
           className="text-blue-100 text-lg md:text-xl mb-10 max-w-2xl mx-auto"
         >
-          Join 1,500+ Sri Lankan businesses already scaling faster and smarter with NexiaCore.
+          Be one of the first Sri Lankan shops to run on NexiaCore. We help you set it up.
         </motion.p>
 
         <motion.div 
