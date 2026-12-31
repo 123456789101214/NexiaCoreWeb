@@ -169,9 +169,9 @@ export default function Pricing() {
       whileInView={{ scale: 1, opacity: 1 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600/10"
+      className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600/10 dark:bg-blue-400/15"
     >
-      <svg viewBox="0 0 24 24" fill="none" className="w-3 h-3 stroke-blue-600 stroke-[3px]" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" className="w-3 h-3 stroke-blue-600 dark:stroke-blue-400 stroke-[3px]" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
     </motion.span>
   );
 
@@ -182,15 +182,15 @@ export default function Pricing() {
   if (typeof val === "boolean") {
     if (!val) return <span className="text-slate-400 opacity-40">—</span>;
     return compact ? (
-      <span className="font-bold text-blue-600" aria-label="Included">✓</span>
+      <span className="font-bold text-blue-600 dark:text-blue-400" aria-label="Included">✓</span>
     ) : (
       <CheckMark />
     );
   }
-  return <span className="font-medium text-slate-700">{val}</span>;
+  return <span className="font-medium text-slate-700 dark:text-slate-200">{val}</span>;
 };
   return (
-    <section className="relative overflow-hidden bg-slate-50 py-24 md:py-32 isolate" id="pricing">
+    <section className="relative overflow-hidden bg-slate-50 dark:bg-slate-950 py-24 md:py-32 isolate" id="pricing">
       {/* Background Orbs */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <motion.div 
@@ -217,7 +217,7 @@ export default function Pricing() {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
-            className="inline-block px-4 py-1.5 mb-4 text-[13px] font-bold tracking-widest uppercase text-blue-600 bg-blue-600/10 rounded-full"
+            className="inline-block px-4 py-1.5 mb-4 text-[13px] font-bold tracking-widest uppercase text-blue-600 dark:text-blue-400 bg-blue-600/10 dark:bg-blue-400/15 rounded-full"
           >
             Pricing
           </motion.span>
@@ -226,7 +226,7 @@ export default function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ delay: 0.1 }}
-            className="mb-3 text-[clamp(28px,4.5vw,42px)] font-extrabold leading-tight tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-slate-900 to-blue-600"
+            className="mb-3 text-[clamp(28px,4.5vw,42px)] font-extrabold leading-tight tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-slate-900 to-blue-600 dark:from-white dark:to-blue-400"
           >
             Simple, transparent pricing
           </motion.h2>
@@ -235,7 +235,7 @@ export default function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ delay: 0.2 }}
-            className="text-base leading-relaxed text-slate-500"
+            className="text-base leading-relaxed text-slate-500 dark:text-slate-400"
           >
             Built specifically for Sri Lankan retail. Pick a plan that scales with your business.
           </motion.p>
@@ -250,7 +250,7 @@ export default function Pricing() {
             transition={{ delay: 0.3 }}
             className="flex flex-wrap items-center justify-center gap-4 mb-12"
           >
-            <span className={`text-[15px] font-semibold transition-colors duration-300 ${!isAnnual ? "text-slate-900" : "text-slate-500"}`}>
+            <span className={`text-[15px] font-semibold transition-colors duration-300 ${!isAnnual ? "text-slate-900 dark:text-white" : "text-slate-500 dark:text-slate-400"}`}>
               Monthly
             </span>
             <button
@@ -268,7 +268,7 @@ export default function Pricing() {
                 style={{ x: isAnnual ? 24 : 0 }}
               />
             </button>
-            <span className={`text-[15px] font-semibold transition-colors duration-300 ${isAnnual ? "text-slate-900" : "text-slate-500"}`}>
+            <span className={`text-[15px] font-semibold transition-colors duration-300 ${isAnnual ? "text-slate-900 dark:text-white" : "text-slate-500 dark:text-slate-400"}`}>
               Annual
             </span>
             <motion.span
@@ -276,7 +276,7 @@ export default function Pricing() {
               initial={{ scale: 1 }}
               animate={isAnnual ? { scale: [1, 1.12, 1] } : {}}
               transition={{ duration: 0.5, ease: "easeOut" }}
-              className="px-3 py-1 text-xs font-bold text-blue-600 bg-blue-600/10 rounded-full"
+              className="px-3 py-1 text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-600/10 dark:bg-blue-400/15 rounded-full"
             >
               Save 20%
             </motion.span>
@@ -297,7 +297,7 @@ export default function Pricing() {
               plan.popular
                 ? "bg-white text-blue-600 shadow-[0_10px_24px_rgba(0,0,0,0.18)] hover:shadow-[0_14px_30px_rgba(0,0,0,0.25)]"
                 : isContactCta
-                  ? "bg-slate-50 border border-slate-200 text-blue-600 hover:bg-slate-100"
+                  ? "bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-blue-600 dark:text-blue-300 hover:bg-slate-100 dark:hover:bg-slate-600"
                   : "bg-gradient-to-br from-blue-500 to-teal-600 text-white shadow-[0_10px_24px_rgba(37,99,235,0.3)] hover:shadow-[0_14px_30px_rgba(37,99,235,0.4)]"
             }`;
 
@@ -315,7 +315,7 @@ export default function Pricing() {
                   className={`h-full flex flex-col ${
                     plan.popular
                       ? "bg-gradient-to-br from-blue-600 via-blue-700 to-slate-900 xl:-translate-y-3 xl:scale-[1.03] shadow-[0_25px_60px_-12px_rgba(37,99,235,0.55)]"
-                      : ""
+                      : "dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   }`}
                 >
                   {plan.badge && (
@@ -334,10 +334,10 @@ export default function Pricing() {
                     {renderPlanIcon(plan.name)}
                   </div>
 
-                  <h3 className="text-xl font-extrabold mb-2">{plan.name}</h3>
+                  <h3 className={`text-xl font-extrabold mb-2 ${plan.popular ? "text-white" : "text-slate-900 dark:text-white"}`}>{plan.name}</h3>
                   <p
                     className={`text-sm leading-relaxed mb-5 min-h-[42px] ${
-                      plan.popular ? "text-white/80" : "text-slate-500"
+                      plan.popular ? "text-white/80" : "text-slate-500 dark:text-slate-400"
                     }`}
                   >
                     {plan.desc}
@@ -351,7 +351,7 @@ export default function Pricing() {
                       {plan.period && (
                         <span
                           className={`text-sm font-semibold ${
-                            plan.popular ? "text-white/70" : "text-slate-500"
+                            plan.popular ? "text-white/70" : "text-slate-500 dark:text-slate-400"
                           }`}
                         >
                           {plan.period}
@@ -361,7 +361,7 @@ export default function Pricing() {
                     {showAnnual && plan.annualBillingNote && (
                       <p
                         className={`mt-1 text-xs font-medium ${
-                          plan.popular ? "text-white/75" : "text-slate-500"
+                          plan.popular ? "text-white/75" : "text-slate-500 dark:text-slate-400"
                         }`}
                       >
                         {plan.annualBillingNote}
@@ -381,11 +381,11 @@ export default function Pricing() {
                         className={`flex items-start gap-2.5 text-[14px] font-medium ${
                           !feature.included
                             ? plan.popular
-                              ? "text-white/45"
-                              : "text-slate-400 opacity-60"
+                              ? "text-white/60"
+                              : "text-slate-500 dark:text-slate-400"
                             : plan.popular
                               ? "text-white/95"
-                              : "text-slate-700"
+                              : "text-slate-700 dark:text-slate-200"
                         }`}
                       >
                         <span
@@ -393,7 +393,7 @@ export default function Pricing() {
                             !feature.included
                               ? plan.popular
                                 ? "bg-white/10"
-                                : "bg-slate-200/50"
+                                : "bg-slate-200/50 dark:bg-slate-700"
                               : plan.popular
                                 ? "bg-white/20"
                                 : "bg-green-500/15"
@@ -457,10 +457,10 @@ export default function Pricing() {
       {/* Comparison Table */}
 <div className="container relative z-10 px-6 mx-auto max-w-[1280px] pt-20 mt-10">
   <div className="max-w-[520px] mx-auto text-center mb-10">
-    <h3 className="text-[clamp(22px,3.5vw,30px)] font-extrabold text-slate-900 mb-2">
+    <h3 className="text-[clamp(22px,3.5vw,30px)] font-extrabold text-slate-900 dark:text-white mb-2">
       Compare every feature
     </h3>
-    <p className="text-[15px] text-slate-500">
+    <p className="text-[15px] text-slate-500 dark:text-slate-400">
       A detailed look at what&apos;s included to run your shop.
     </p>
   </div>
@@ -470,7 +470,7 @@ export default function Pricing() {
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-50px" }}
-    className="hidden md:block w-full bg-white border border-slate-200 rounded-[24px] overflow-x-auto shadow-[0_8px_30px_rgba(37,99,235,0.08)]"
+    className="hidden md:block w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-[24px] overflow-x-auto shadow-[0_8px_30px_rgba(37,99,235,0.08)]"
   >
     <table className="w-full text-left text-[14.5px] border-collapse">
       <thead>
@@ -492,15 +492,15 @@ export default function Pricing() {
         {COMPARISON_FEATURES.map((feat) => (
           <tr
             key={feat.name}
-            className="transition-colors duration-200 hover:bg-slate-50 group border-b border-slate-200 last:border-0"
+            className="transition-colors duration-200 hover:bg-slate-50 dark:hover:bg-slate-800 group border-b border-slate-200 dark:border-slate-700 last:border-0"
           >
-            <td className="p-[15px_20px] font-semibold text-slate-900">
+            <td className="p-[15px_20px] font-semibold text-slate-900 dark:text-white">
               {feat.name}
             </td>
             {PLAN_COLUMNS.map((col) => (
               <td
                 key={col.key}
-                className="p-[15px_20px] text-center text-slate-700"
+                className="p-[15px_20px] text-center text-slate-700 dark:text-slate-200"
               >
                 {renderCellValue(feat.values[col.key])}
               </td>
@@ -522,19 +522,19 @@ export default function Pricing() {
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
-          className="group bg-white border border-slate-200 rounded-[16px] overflow-hidden shadow-[0_8px_30px_rgba(37,99,235,0.08)]"
+          className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-[16px] overflow-hidden shadow-[0_8px_30px_rgba(37,99,235,0.08)]"
           open={plan.popular}
         >
-          <summary className="flex items-center justify-between p-[18px_20px] cursor-pointer list-none font-bold text-[15.5px] text-slate-900 [&::-webkit-details-marker]:hidden">
+          <summary className="flex items-center justify-between p-[18px_20px] cursor-pointer list-none font-bold text-[15.5px] text-slate-900 dark:text-white [&::-webkit-details-marker]:hidden">
             <span>{plan.name}</span>
             <div className="flex items-center gap-3">
-              <span className="text-[14px] font-extrabold text-blue-600">
+              <span className="text-[14px] font-extrabold text-blue-600 dark:text-blue-400">
                 {getDisplayPrice(plan)}
               </span>
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
-                className="w-[18px] h-[18px] stroke-slate-500 transition-transform duration-300 group-open:rotate-180"
+                className="w-[18px] h-[18px] stroke-slate-500 dark:stroke-slate-400 transition-transform duration-300 group-open:rotate-180"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -549,7 +549,7 @@ export default function Pricing() {
               COMPARISON_FEATURES.map((feat) => (
                 <div
                   key={feat.name}
-                  className="flex items-center justify-between gap-4 py-2.5 border-t border-slate-100 text-[14px] text-slate-700 first:border-0"
+                  className="flex items-center justify-between gap-4 py-2.5 border-t border-slate-100 dark:border-slate-800 text-[14px] text-slate-700 dark:text-slate-200 first:border-0"
                 >
                   <span className="font-medium">{feat.name}</span>
                   <span className="text-right shrink-0">
@@ -563,7 +563,7 @@ export default function Pricing() {
               plan.features.map((f, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between gap-4 py-2.5 border-t border-slate-100 text-[14px] text-slate-700 first:border-0"
+                  className="flex items-center justify-between gap-4 py-2.5 border-t border-slate-100 dark:border-slate-800 text-[14px] text-slate-700 dark:text-slate-200 first:border-0"
                 >
                   <span className="font-medium">{f.text}</span>
                   <span className="text-right shrink-0">

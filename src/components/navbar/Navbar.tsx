@@ -163,7 +163,7 @@ export default function Navbar() {
                   w-[34px] h-[34px] lg:w-auto lg:h-auto lg:px-4 lg:py-[7px]
                   ${isActive 
                     ? 'text-text-primary font-semibold' 
-                    : 'text-text-muted font-medium hover:text-[var(--navtext-hover-color)]'
+                    : 'text-text-secondary font-medium hover:text-[var(--navtext-hover-color)]'
                   }`}
               >
                 {isActive && (
@@ -261,7 +261,7 @@ export default function Navbar() {
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
                     className={`text-[15px] font-semibold p-[10px_12px] rounded-lg transition-colors duration-200
-                      ${isActive ? 'bg-[var(--active-bg)] text-text-primary' : 'text-text-muted hover:bg-[var(--active-bg)] hover:text-[var(--navtext-hover-color)]'}
+                      ${isActive ? 'bg-[var(--active-bg)] text-text-primary' : 'text-text-secondary hover:bg-[var(--active-bg)] hover:text-[var(--navtext-hover-color)]'}
                     `}
                   >
                     {link.name}

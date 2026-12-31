@@ -12,7 +12,7 @@ export default function MultiTenant() {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="text-center mb-16 md:mb-24">
           <h2 className="text-[11px] font-bold tracking-widest text-emerald-400 uppercase mb-3">Enterprise Architecture</h2>
-          <h3 className="text-3xl md:text-5xl font-black tracking-tighter mb-6">
+          <h3 className="text-3xl md:text-5xl font-black text-white tracking-tighter mb-6">
             Enterprise-grade isolation. <br className="hidden md:block" />
             <span className="text-slate-400 font-medium">SaaS-level scale.</span>
           </h3>
@@ -27,11 +27,11 @@ export default function MultiTenant() {
           {/* Connecting SVG Lines (Animated Flow) */}
           <svg className="absolute inset-0 w-full h-full opacity-50" preserveAspectRatio="none">
             {/* Colombo to Core */}
-            <motion.path d="M 15% 30% L 50% 50%" stroke="#10b981" strokeWidth="2" strokeDasharray="6 6" fill="none" initial={{ strokeDashoffset: 100 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: 2, repeat: Infinity, ease: "linear" }} />
+            <motion.line x1="22%" y1="21%" x2="50%" y2="50%" stroke="#10b981" strokeWidth="2" strokeDasharray="6 6" initial={{ strokeDashoffset: 96 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: 2, repeat: Infinity, ease: "linear" }} />
             {/* Kandy to Core */}
-            <motion.path d="M 85% 30% L 50% 50%" stroke="#10b981" strokeWidth="2" strokeDasharray="6 6" fill="none" initial={{ strokeDashoffset: 100 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: 2, repeat: Infinity, ease: "linear" }} />
+            <motion.line x1="78%" y1="21%" x2="50%" y2="50%" stroke="#10b981" strokeWidth="2" strokeDasharray="6 6" initial={{ strokeDashoffset: 96 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: 2, repeat: Infinity, ease: "linear" }} />
             {/* Galle to Core */}
-            <motion.path d="M 50% 85% L 50% 50%" stroke="#10b981" strokeWidth="2" strokeDasharray="6 6" fill="none" initial={{ strokeDashoffset: 100 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: 2, repeat: Infinity, ease: "linear" }} />
+            <motion.line x1="50%" y1="85%" x2="50%" y2="50%" stroke="#10b981" strokeWidth="2" strokeDasharray="6 6" initial={{ strokeDashoffset: 96 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: 2, repeat: Infinity, ease: "linear" }} />
           </svg>
 
           {/* Central Cloud Node */}
@@ -44,14 +44,14 @@ export default function MultiTenant() {
           </motion.div>
 
           {/* Branch Node 1: Colombo */}
-          <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} className="absolute top-[20%] left-[5%] md:left-[15%] z-10 w-32 bg-slate-800/80 backdrop-blur-sm rounded-xl border border-slate-700 p-3 text-center">
+          <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} className="absolute top-[6%] md:top-[20%] left-[5%] md:left-[15%] z-10 w-32 bg-slate-800/80 backdrop-blur-sm rounded-xl border border-slate-700 p-3 text-center">
             <Store size={16} className="text-blue-400 mx-auto mb-1" />
             <div className="text-[10px] font-bold text-slate-300">Shop A (Colombo)</div>
             <div className="text-[8px] text-slate-500 mt-1">Tenant ID: 1001</div>
           </motion.div>
 
           {/* Branch Node 2: Kandy */}
-          <motion.div initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 }} className="absolute top-[20%] right-[5%] md:right-[15%] z-10 w-32 bg-slate-800/80 backdrop-blur-sm rounded-xl border border-slate-700 p-3 text-center">
+          <motion.div initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 }} className="absolute top-[6%] md:top-[20%] right-[5%] md:right-[15%] z-10 w-32 bg-slate-800/80 backdrop-blur-sm rounded-xl border border-slate-700 p-3 text-center">
             <Store size={16} className="text-purple-400 mx-auto mb-1" />
             <div className="text-[10px] font-bold text-slate-300">Shop B (Kandy)</div>
             <div className="text-[8px] text-slate-500 mt-1">Tenant ID: 1002</div>

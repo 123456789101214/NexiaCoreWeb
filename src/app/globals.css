@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* "dark:" classes follow the theme button, not the setting of the phone or computer */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* ━━━ TAILWIND V4 DYNAMIC THEME CONFIG ━━━ */
 @theme {
   /* Brand Colors */

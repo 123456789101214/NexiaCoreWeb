@@ -17,31 +17,31 @@ const highlights = [
     icon: Headphones,
     title: "Local Support",
     desc: "Talk directly to the people who build NexiaCore",
-    iconStyle: "bg-amber-50 text-amber-600 ring-amber-100",
+    iconStyle: "bg-amber-50 text-amber-600 ring-amber-100 dark:bg-amber-500/15 dark:text-amber-400 dark:ring-amber-500/20",
   },
   {
     icon: Receipt,
     title: "LKR Ready",
     desc: "Built for Sri Lankan billing and tax",
-    iconStyle: "bg-emerald-50 text-emerald-600 ring-emerald-100",
+    iconStyle: "bg-emerald-50 text-emerald-600 ring-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-400 dark:ring-emerald-500/20",
   },
   {
     icon: ShieldCheck,
     title: "Secure Data",
     desc: "Your shop data stays private and protected",
-    iconStyle: "bg-purple-50 text-purple-600 ring-purple-100",
+    iconStyle: "bg-purple-50 text-purple-600 ring-purple-100 dark:bg-purple-500/15 dark:text-purple-400 dark:ring-purple-500/20",
   },
   {
     icon: MapPin,
     title: "Made in Sri Lanka",
     desc: "Designed for local businesses",
-    iconStyle: "bg-rose-50 text-rose-600 ring-rose-100",
+    iconStyle: "bg-rose-50 text-rose-600 ring-rose-100 dark:bg-rose-500/15 dark:text-rose-400 dark:ring-rose-500/20",
   },
 ];
 
 export default function TrustBar({ live }: { live: Live }) {
   return (
-    <section className="relative w-full py-16 md:py-20 bg-slate-50 overflow-hidden border-b border-slate-100">
+    <section className="relative w-full py-16 md:py-20 bg-slate-50 dark:bg-slate-950 overflow-hidden border-b border-slate-100 dark:border-slate-800">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
 
       <div
@@ -111,17 +111,17 @@ export default function TrustBar({ live }: { live: Live }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
-                className="group relative rounded-3xl bg-white p-7 ring-1 ring-slate-200/70 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60 hover:ring-slate-300 flex flex-col justify-center"
+                className="group relative rounded-3xl bg-white dark:bg-slate-800 p-7 ring-1 ring-slate-200/70 dark:ring-slate-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/30 hover:ring-slate-300 dark:hover:ring-slate-500 flex flex-col justify-center"
               >
                 <div
                   className={`mb-5 flex h-12 w-12 items-center justify-center rounded-2xl ring-1 transition-transform duration-300 group-hover:scale-110 ${item.iconStyle}`}
                 >
                   <Icon size={22} />
                 </div>
-                <h4 className="text-lg font-bold text-slate-900 mb-1.5">
+                <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-1.5">
                   {item.title}
                 </h4>
-                <p className="text-sm leading-relaxed text-slate-500">
+                <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
                   {item.desc}
                 </p>
               </motion.div>
