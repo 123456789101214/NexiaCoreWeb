@@ -73,15 +73,15 @@ const COMPARISON_FEATURES: ComparisonFeature[] = [
       free: "Community",
       starter: "Email & WhatsApp",
       pro: "Priority",
-      enterprise: "Dedicated Manager",
+      enterprise: "Direct WhatsApp",
     },
   },
   {
-    name: "Multi-tenant (Isolated Branches)",
+    name: "Shop Setup & Product Import",
     values: { free: false, starter: false, pro: false, enterprise: true },
   },
   {
-    name: "Custom Integrations & SLA",
+    name: "Staff Training",
     values: { free: false, starter: false, pro: false, enterprise: true },
   },
 ];

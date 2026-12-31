@@ -1,82 +1,98 @@
-import React from "react";
+export const refundPolicy = {
+  title: "Refund Policy",
+  path: "/refund-policy",
+  lastUpdated: "31 December 2026",
+  intro:
+    "NexiaCore is provided by NodeXstack Software Solutions. This policy covers payments for the Starter, Pro and Enterprise plans. The Free plan and the free trial cost nothing.",
+  sections: [
+    {
+      heading: "1. A month that has started",
+      paragraphs: [
+        "Each payment covers 30 days for one shop. Once a paid month has started, we do not refund it, in full or in part.",
+        "You can try NexiaCore on the free trial before you pay, so please check that it suits your shop first.",
+      ],
+    },
+    {
+      heading: "2. When we give money back",
+      list: [
+        "You paid twice for the same month. We return the extra payment.",
+        "You were charged a wrong amount. We return the part that was too much.",
+        "You paid, but your plan could not be started. We return the full payment.",
+      ],
+    },
+    {
+      heading: "3. How to ask for a refund",
+      paragraphs: [
+        "Contact us by email or phone with your shop name, the date and amount of the payment, and the payment reference. We check it against our payment records.",
+        "An approved refund goes back the same way you paid: to your card, or to your bank account.",
+        "Please never send us your full card number, PIN or password.",
+      ],
+    },
+    {
+      heading: "4. Cancelling a plan",
+      paragraphs: [
+        "Plans do not renew by themselves. To stop, simply do not pay for the next month. You can use your plan until the days you paid for end.",
+        "If you switch to the Free plan before then, the change is made at once and the days that are left are lost.",
+      ],
+    },
+    {
+      heading: "5. Delivery",
+      paragraphs: [
+        "NexiaCore is online software, so nothing is shipped to you. Your plan starts in your NexiaCore account after your payment is confirmed.",
+      ],
+    },
+    {
+      heading: "6. Your legal rights",
+      paragraphs: ["Nothing in this policy takes away a right that you have under the laws of Sri Lanka."],
+    },
+  ],
+};
 
-export const policyData = {
-  refund: {
-    title: "Refund Policy",
-    lastUpdated: "October 2026",
-    content: (
-      <div className="space-y-6 text-slate-300 text-sm leading-relaxed">
-        <section>
-          <h4 className="text-white font-semibold text-base mb-2">Strict No-Refund Policy</h4>
-          <p>
-            At NodeXstack Software Solutions (provider of the NexiaCore SaaS platform), we operate on a strict 
-            <span className="text-white font-medium"> No Refund policy</span> for all software subscriptions and lifetime licenses.
-          </p>
-        </section>
-        
-        <section>
-          <h4 className="text-white font-semibold text-base mb-2">Pre-Purchase Transparency & Agreement</h4>
-          <p>
-            We are committed to complete transparency. Before any payment is processed, our team ensures that clients are provided with all necessary information, comprehensive system details, and clear demonstrations of the NexiaCore platform. We require all clients to review these details and sign a formal agreement.
-          </p>
-          <p className="mt-2">
-            Because we ensure that clients have complete clarity and have granted their full approval prior to onboarding, all payments collected via PayHere—whether for the monthly Pro subscription or the one-time Enterprise lifetime license—are final and non-refundable.
-          </p>
-        </section>
-
-        <section>
-          <h4 className="text-white font-semibold text-base mb-2">Account Cancellation</h4>
-          <p>
-            For clients on the monthly Pro subscription, you may cancel your subscription at any time to prevent future billing. However, no prorated refunds will be issued for the remainder of the current billing cycle, and you will retain access to the system until the current 30-day cycle concludes.
-          </p>
-        </section>
-      </div>
-    ),
-  },
-  terms: {
-    title: "Terms and Conditions",
-    lastUpdated: "October 2026",
-    content: (
-      <div className="space-y-6 text-slate-300 text-sm leading-relaxed">
-        <section>
-          <h4 className="text-white font-semibold text-base mb-2">1. Enterprise & SaaS Usage Agreement</h4>
-          <p>
-            By registering for NexiaCore (https://www.nexiacore.shop) and submitting payment to NodeXstack Software Solutions, you agree to these terms. NexiaCore is a B2B cloud-based POS and Inventory Management SaaS platform designed for retail SMEs.
-          </p>
-        </section>
-
-        <section>
-          <h4 className="text-white font-semibold text-base mb-2">2. Services and Payment</h4>
-          <ul className="list-disc pl-5 space-y-2 mb-2">
-            <li><strong className="text-white font-medium">Pro Plan:</strong> Billed as a recurring monthly subscription.</li>
-            <li><strong className="text-white font-medium">Enterprise Plan:</strong> Billed as a one-time payment for a lifetime software license.</li>
-          </ul>
-          <p>
-            All payments are securely processed via PayHere. Upon successful payment verification via webhook, your premium features are instantly activated. As detailed in our Refund Policy, all payments are final and non-refundable following the execution of the pre-purchase client agreement.
-          </p>
-        </section>
-
-        <section>
-          <h4 className="text-white font-semibold text-base mb-2">3. Account Security and Responsibilities</h4>
-          <p>
-            You are fully responsible for maintaining the confidentiality of your NexiaCore login credentials. NodeXstack Software Solutions is not liable for any data breaches or losses resulting from compromised client passwords or unauthorized access at the retail storefront level.
-          </p>
-        </section>
-
-        <section>
-          <h4 className="text-white font-semibold text-base mb-2">4. Intellectual Property</h4>
-          <p>
-            The NexiaCore platform, including its codebase, UI/UX design, architecture, and branding, remains the exclusive intellectual property of NodeXstack Software Solutions. Purchasing a Pro subscription or Enterprise license grants you the right to use the software for your business operations; it does not grant ownership of the software source code or the right to resell, distribute, or reverse-engineer the platform.
-          </p>
-        </section>
-
-        <section>
-          <h4 className="text-white font-semibold text-base mb-2">5. Service Availability and Limitation of Liability</h4>
-          <p>
-            While we work to keep the service available, NexiaCore is a cloud-hosted platform dependent on external web infrastructure. NodeXstack Software Solutions shall not be held liable for indirect, incidental, or consequential damages—including loss of profits or inventory data discrepancies—arising from temporary service interruptions or internet connectivity failures at your retail location.
-          </p>
-        </section>
-      </div>
-    ),
-  },
+export const terms = {
+  title: "Terms and Conditions",
+  path: "/terms",
+  lastUpdated: "31 December 2026",
+  intro:
+    "NexiaCore is cloud software for selling, stock and customer credit, made for retail shops. It is provided by NodeXstack Software Solutions. By registering for NexiaCore or paying for a plan, you agree to these terms.",
+  sections: [
+    {
+      heading: "1. Plans and prices",
+      list: [
+        "Free: no payment.",
+        "Starter and Pro: paid monthly. Each payment covers 30 days for one shop.",
+        "Enterprise: paid monthly. Each payment covers 30 days for one shop, and includes shop setup, staff training and direct WhatsApp support.",
+      ],
+      paragraphs: ["Prices are in Sri Lankan rupees and are shown on our website before you pay."],
+    },
+    {
+      heading: "2. Payment",
+      paragraphs: [
+        "You can pay by bank transfer or bank deposit, or online through PayHere when that option is shown. Your plan starts after the payment is confirmed.",
+        "Online payments are handled by PayHere. We never receive your full card number.",
+        "Refunds follow our Refund Policy.",
+      ],
+    },
+    {
+      heading: "3. Your account",
+      paragraphs: [
+        "Keep your login details private, and give each staff member their own account. NodeXstack Software Solutions is not liable for data breaches or losses that result from shared or stolen passwords, or from unauthorized access at your shop.",
+      ],
+    },
+    {
+      heading: "4. Ownership of the software",
+      paragraphs: [
+        "The NexiaCore software, design and brand belong to NodeXstack Software Solutions. Paying for a plan gives you the right to use the software for your business. It does not give you ownership of the source code, or the right to resell, distribute or reverse-engineer it.",
+      ],
+    },
+    {
+      heading: "5. Service and liability",
+      paragraphs: [
+        "We work to keep the service available, but it depends on outside hosting and internet services. NodeXstack Software Solutions is not liable for indirect, incidental or consequential damages, including loss of profit or differences in stock data, that result from temporary interruptions or from the internet connection at your shop.",
+      ],
+    },
+    {
+      heading: "6. Your data",
+      paragraphs: ["Our Privacy Policy explains what information we keep, why we keep it, and your rights."],
+    },
+  ],
 };

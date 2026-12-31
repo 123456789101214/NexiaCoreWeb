@@ -2,7 +2,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Smartphone } from "lucide-react";
 
 // Components
 import HeroDashboard from "./HeroDashboard";
@@ -130,6 +130,13 @@ export default function Hero() {
                   </span>
                 </ShimmerButton>
               </MagneticButton>
+              {/* The newest app always has this same address (client/public/downloads in the POS project) */}
+              <a
+                href="https://app.nexiacore.shop/downloads/NexiaCore-POS.apk"
+                className="h-14 px-8 inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-base font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-500 dark:hover:border-blue-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              >
+                <Smartphone className="h-5 w-5" /> Download Android App
+              </a>
             </motion.div>
 
             {/* Trust Indicators */}

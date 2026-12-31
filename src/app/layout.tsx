@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "digital naya potha"
   ],
   authors: [{ name: "NexiaCore" }],
-  creator: "NexiaCore Inc.",
+  creator: "NodeXstack Software Solutions",
   metadataBase: new URL("https://nexiacore.shop"),
   openGraph: {
     type: "website",
