@@ -116,26 +116,26 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-10 z-20 relative"
+              className="flex flex-col sm:flex-row sm:flex-wrap items-center gap-4 lg:gap-3 xl:gap-4 w-full sm:w-auto mb-10 z-20 relative"
             >
               <MagneticButton>
                 <ShimmerButton
                   href="https://app.nexiacore.shop/register"
                   target="_blank"
                   size="lg"
-                  className="w-full sm:w-auto h-14 px-8 text-base shadow-[0_4px_14px_0_rgba(37,99,235,0.39)]"
+                  className="w-full sm:w-auto h-14 px-8 lg:px-5 xl:px-8 text-base shadow-[0_4px_14px_0_rgba(37,99,235,0.39)]"
                 >
-                  <span className="flex items-center">
-                    Get Started Free <ArrowRight className="ml-2 h-5 w-5" />
+                  <span className="flex items-center whitespace-nowrap">
+                    Get Started Free <ArrowRight className="ml-2 h-5 w-5 shrink-0" />
                   </span>
                 </ShimmerButton>
               </MagneticButton>
               {/* The newest app always has this same address (client/public/downloads in the POS project) */}
               <a
                 href="https://app.nexiacore.shop/downloads/NexiaCore-POS.apk"
-                className="h-14 px-8 inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-base font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-500 dark:hover:border-blue-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="h-14 px-8 lg:px-5 xl:px-8 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-base font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-500 dark:hover:border-blue-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
-                <Smartphone className="h-5 w-5" /> Download Android App
+                <Smartphone className="h-5 w-5 shrink-0" /> Download Android App
               </a>
             </motion.div>
 
