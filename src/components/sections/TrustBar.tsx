@@ -68,15 +68,6 @@ export default function TrustBar({ live }: { live: Live }) {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur">
                 <Building2 size={24} className="text-blue-300" />
               </div>
-              <div className="flex items-center gap-2 rounded-full bg-emerald-400/10 px-3 py-1.5 ring-1 ring-emerald-400/30">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                <span className="text-xs font-semibold uppercase tracking-widest text-emerald-300">
-                  Live
-                </span>
-              </div>
             </div>
 
             {/* Count */}
