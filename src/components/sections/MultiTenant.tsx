@@ -14,7 +14,7 @@ export default function MultiTenant() {
           <h2 className="text-[11px] font-bold tracking-widest text-emerald-400 uppercase mb-3">Enterprise Architecture</h2>
           <h3 className="text-3xl md:text-5xl font-black text-white tracking-tighter mb-6">
             Enterprise-grade isolation. <br className="hidden md:block" />
-            <span className="text-slate-400 font-medium">SaaS-level scale.</span>
+            <span className="text-slate-300 font-medium">SaaS-level scale.</span>
           </h3>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
             Every shop has its own private space. The system checks every request, so one shop cannot see the data of another.

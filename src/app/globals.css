@@ -133,14 +133,15 @@
   
 }
 
-@layer utilities {
-  /* Hide the default OS cursor everywhere 
-   Meka thiyenne ape SmoothCursor.tsx eka weda karanna 
-  */
-  *, html, body, a, button, [role="button"], input, select, textarea {
-    cursor: none !important;
+@layer base {
+  /* The normal mouse pointer always stays visible.
+     SmoothCursor.tsx only adds a soft circle behind it. */
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
+}
 
+@layer utilities {
   .animate-hero-float {
     animation: heroFloat 6s ease-in-out infinite;
   }

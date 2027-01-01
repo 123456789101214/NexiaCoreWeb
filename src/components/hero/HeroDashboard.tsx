@@ -20,7 +20,7 @@ const TABS = [
   { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard size={14} /> },
   { id: 'pos', label: 'POS System', icon: <ShoppingCart size={14} /> },
   { id: 'inventory', label: 'Inventory', icon: <Package size={14} /> },
-  { id: 'reports', label: 'Reports', icon: <Package size={14} /> },
+  { id: 'reports', label: 'Reports', icon: <TrendingUp size={14} /> },
   { id: 'coverage', label: 'Coverage', icon: <Globe size={14} /> }
 ];
 
@@ -137,7 +137,7 @@ export default function HeroDashboard() {
       setActiveTab((prev) => (prev + 1) % TABS.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, [isHovered, isReducedMotion]);
+  }, [isHovered, isReducedMotion, activeTab]); // a tap restarts the 5 seconds
 
   return (
     <div
@@ -152,18 +152,21 @@ export default function HeroDashboard() {
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="flex items-center gap-1 sm:gap-2 p-1.5 bg-bg-base/70  backdrop-blur-2xl border border-border-main rounded-full shadow-glass pointer-events-auto transition-all duration-400"
+          className="flex items-center gap-1 sm:gap-2 lg:gap-1 xl:gap-2 p-1.5 bg-bg-base/70  backdrop-blur-2xl border border-border-main rounded-full shadow-glass pointer-events-auto transition-all duration-400"
         >
           {TABS.map((tab, idx) => (
             <button
               key={tab.id}
+              type="button"
+              aria-label={`Show ${tab.label}`}
+              aria-pressed={activeTab === idx}
               onClick={() => setActiveTab(idx)}
-              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-[12px] font-bold transition-all duration-300 ${activeTab === idx
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 min-h-10 sm:min-h-0 px-3 sm:px-4 lg:px-2.5 xl:px-4 py-2 rounded-full whitespace-nowrap text-[11px] sm:text-[12px] lg:text-[11px] xl:text-[12px] font-bold transition-all duration-300 ${activeTab === idx
                 ? 'bg-blue-primary text-white shadow-md shadow-blue-primary/20 dark:shadow-blue-primary/40 border border-blue-500/30'
                 : 'text-text-secondary hover:text-text-primary hover:bg-bg-subtle/80 dark:hover:bg-white/5'
                 }`}
             >
-              {tab.icon} <span className="hidden sm:inline">{tab.label}</span>
+              {tab.icon} <span className={activeTab === idx ? 'inline' : 'hidden sm:inline'}>{tab.label}</span>
             </button>
           ))}
         </motion.div>
@@ -173,7 +176,7 @@ export default function HeroDashboard() {
       <div className="relative w-full h-[280px] sm:h-[380px] md:h-[460px] lg:h-[480px] mt-16 md:mt-20 flex justify-center">
 
         {/* CHANGED: md:scale-100 forces 100% true scale on Tablet screens */}
-        <div className="absolute top-0 w-[520px] md:w-[580px] lg:w-[600px] h-[400px] scale-[0.65] sm:scale-[0.85] md:scale-100 origin-top perspective-[1400px]">
+        <div className="absolute top-0 w-[520px] md:w-[580px] lg:w-[600px] h-[400px] scale-[0.55] min-[360px]:scale-[0.62] sm:scale-[0.85] md:scale-100 lg:scale-[0.85] xl:scale-100 origin-top perspective-[1400px]">
 
           {/* ━━━ 3D MASTER ROTATION WRAPPER ━━━ */}
           <motion.div
@@ -357,7 +360,7 @@ export default function HeroDashboard() {
             <motion.div style={{ y: isReducedMotion ? 0 : yChip1 }} className="absolute inset-0 z-30 pointer-events-none">
               <motion.div
                 animate={{ y: [-5, 5, -5] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-1 -right-4 bg-bg-base/90 backdrop-blur-xl px-3 py-2 rounded-xl shadow-glass border border-border-main flex items-center gap-2 pointer-events-auto transition-all duration-400"
+                className="absolute top-1 right-4 sm:-right-4 lg:right-4 xl:-right-4 bg-bg-base/90 backdrop-blur-xl px-3 py-2 rounded-xl shadow-glass border border-border-main flex items-center gap-2 pointer-events-auto transition-all duration-400"
               >
                 <TrendingUp size={14} className="text-success" />
                 <span className="text-[10px] font-bold text-text-secondary"><span className="text-success">↑ 8.5%</span> vs yesterday</span>
@@ -368,7 +371,7 @@ export default function HeroDashboard() {
             <motion.div style={{ y: isReducedMotion ? 0 : yChip2 }} className="absolute inset-0 z-30 pointer-events-none">
               <motion.div
                 animate={{ y: [5, -5, 5] }} transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute top-52 -left-12 bg-bg-base/90 backdrop-blur-xl px-3 py-2 rounded-xl shadow-glass border border-border-main flex items-center gap-2 pointer-events-auto transition-all duration-400"
+                className="absolute top-52 left-3 sm:-left-12 lg:left-0 xl:-left-12 bg-bg-base/90 backdrop-blur-xl px-3 py-2 rounded-xl shadow-glass border border-border-main flex items-center gap-2 pointer-events-auto transition-all duration-400"
               >
                 <AlertCircle size={14} className="text-red-500" />
                 <span className="text-[10px] font-bold text-text-secondary">96 Low Stock Items</span>

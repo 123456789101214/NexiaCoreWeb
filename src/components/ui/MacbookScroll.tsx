@@ -9,6 +9,7 @@ import {
   useReducedMotion,
   useMotionValueEvent,
   useMotionValue,
+  useMotionTemplate,
   AnimatePresence,
   MotionValue
 } from 'framer-motion';
@@ -78,7 +79,8 @@ function DesktopMacbook({ prefersReduced }: { prefersReduced: boolean | null }) 
   const [shimmer, setShimmer] = useState(false);
 
   // Upgraded Feature States
-  const [isPoweredOn, setIsPoweredOn] = useState(false);
+  const [isPoweredOn, setIsPoweredOn] = useState(Boolean(prefersReduced));
+  const hasAutoStarted = useRef(Boolean(prefersReduced));
   const [currentViewIndex, setCurrentViewIndex] = useState(0);
   const [isAutoPlayPaused, setIsAutoPlayPaused] = useState(false);
 
@@ -115,12 +117,24 @@ function DesktopMacbook({ prefersReduced }: { prefersReduced: boolean | null }) 
   const staticProgress = useMotionValue(1);
   const progressToUse = prefersReduced ? staticProgress : smoothProgress;
 
-  const lidAngle = useTransform(progressToUse, [0, 1], [-108, 0]);
-  const scale = useTransform(progressToUse, [0, 1], [0.65, 1]);
-  const translateY = useTransform(progressToUse, [0, 1], ['12vh', '0px']);
-  const rotateX = useTransform(progressToUse, [0, 1], [15, 0]);
-  const headerOpacity = useTransform(progressToUse, [0, 0.3], [1, 0]);
+  // The lid is fully open at 75% of the scroll, so visitors have time to see the screen
+  const lidAngle = useTransform(progressToUse, [0, 0.75], [-122, 0]);
+  const scale = useTransform(progressToUse, [0, 0.75], [0.65, 1]);
+  const closed = useTransform(progressToUse, [0, 0.75], [1, 0]);
+  // Closed: the keyboard starts at 58% of the window. Open: the whole screen is under the menu.
+  const translateY = useMotionTemplate`calc(${closed} * (58vh - 88px - 0.625 * min(85vw, 112vh, 950px)))`;
+  const rotateX = useTransform(progressToUse, [0, 0.75], [15, 0]);
+  const headerOpacity = useTransform(progressToUse, [0, 0.2], [1, 0]);
   const glowOpacity = useTransform(progressToUse, [0.4, 1], [0, 0.12]);
+
+  // Start the laptop by itself (once) while the lid opens.
+  // After that, the power key still turns it off and on.
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (latest > 0.15 && !hasAutoStarted.current) {
+      hasAutoStarted.current = true;
+      setIsPoweredOn(true);
+    }
+  });
 
   useMotionValueEvent(progressToUse, "change", (latest) => {
     if (latest > 0.65 && !shimmer) {
@@ -130,14 +144,14 @@ function DesktopMacbook({ prefersReduced }: { prefersReduced: boolean | null }) 
   });
 
   return (
-    <div ref={containerRef} className="h-[400vh] relative z-20">
-      <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden perspective-[1400px]">
+    <div ref={containerRef} className="h-[200vh] relative z-20">
+      <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-start overflow-hidden perspective-[1400px]">
 
         <motion.div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(37,99,235,1) 0%, transparent 70%)', opacity: glowOpacity }} />
 
         <HeaderTitle opacity={headerOpacity} />
 
-        <div className="w-full flex justify-center items-center mt-[min(10vh,6rem)]" style={{ perspective: '1400px', perspectiveOrigin: '50% 40%' }}>
+        <div className="w-full flex justify-center items-center mt-[88px]" style={{ perspective: '1400px', perspectiveOrigin: '50% 40%' }}>
           <motion.div className="relative w-[min(85vw,112vh,950px)]" style={{ transformStyle: 'preserve-3d', scale, y: translateY, rotateX }}>
 
             {/* --- 2-SIDED MACBOOK LID --- */}
