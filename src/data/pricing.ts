@@ -50,7 +50,7 @@ export function isExternalLink(link: string): boolean {
 }
 
 /**
- * The same text as server/scripts/seedPlans.js in the POS project. Change both together.
+ * The same text as server/services/planCards.js in the POS project. Change both together.
  * Used if the backend API is cold-starting, unreachable, or returns malformed data.
  */
 export const FALLBACK_PLANS: Plan[] = [
@@ -68,7 +68,7 @@ export const FALLBACK_PLANS: Plan[] = [
       { text: "Barcode Scanning & Label Printing", included: true },
       { text: "VAT Bills & Tax Invoices", included: true },
       { text: "Customer Credit (up to 10 customers)", included: true },
-      { text: "Email Support", included: true },
+      { text: "Email & WhatsApp Support", included: true },
       { text: "Sell Without Internet", included: false },
       { text: "Daily Cash Count", included: false },
       { text: "Excel Product Import", included: false },
@@ -85,7 +85,7 @@ export const FALLBACK_PLANS: Plan[] = [
     badge: "Recommended",
     price: "Rs. 1,490",
     period: "/ month",
-    desc: "For a single shop that must keep selling when the internet is down.",
+    desc: "Everything a shop needs: reports, alerts, an online store and selling without internet.",
     features: [
       { text: "Up to 2,000 Products", included: true },
       { text: "3 Staff Accounts + Owner", included: true },
@@ -98,9 +98,9 @@ export const FALLBACK_PLANS: Plan[] = [
       { text: "Sell Without Internet", included: true },
       { text: "Daily Cash Count", included: true },
       { text: "Excel Product Import", included: true },
-      { text: "Sales Reports & Profit", included: false },
-      { text: "Expiry & Low Stock Alerts", included: false },
-      { text: "Your Own Online Store", included: false },
+      { text: "Sales Reports & Profit", included: true },
+      { text: "Expiry & Low Stock Alerts", included: true },
+      { text: "Your Own Online Store", included: true },
     ],
     buttonText: "Start 14-Day Free Trial",
     link: "https://app.nexiacore.shop/register",
@@ -111,7 +111,7 @@ export const FALLBACK_PLANS: Plan[] = [
     badge: "",
     price: "Rs. 2,990",
     period: "/ month",
-    desc: "See your profit, get stock alerts and sell online.",
+    desc: "For a busy shop with more products and more staff.",
     features: [
       { text: "Up to 5,000 Products", included: true },
       { text: "10 Staff Accounts + Owner", included: true },

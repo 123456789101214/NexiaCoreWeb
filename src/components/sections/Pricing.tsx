@@ -58,14 +58,14 @@ const COMPARISON_FEATURES: ComparisonFeature[] = [
   { name: "Sell without internet", values: { free: false, starter: true, pro: true, enterprise: true } },
   { name: "Daily cash count for each cashier", values: { free: false, starter: true, pro: true, enterprise: true } },
   { name: "Excel product import", values: { free: false, starter: true, pro: true, enterprise: true } },
-  { name: "Sales reports with profit, bill history and export", values: { free: false, starter: false, pro: true, enterprise: true } },
-  { name: "Sales charts", values: { free: false, starter: false, pro: true, enterprise: true } },
-  { name: "Expiry alerts with one-click discounts", values: { free: false, starter: false, pro: true, enterprise: true } },
-  { name: "Low stock list", values: { free: false, starter: false, pro: true, enterprise: true } },
-  { name: "Your own online store with delivery and pickup orders", values: { free: false, starter: false, pro: true, enterprise: true } },
+  { name: "Sales reports with profit, bill history and export", values: { free: false, starter: true, pro: true, enterprise: true } },
+  { name: "Sales charts", values: { free: false, starter: true, pro: true, enterprise: true } },
+  { name: "Expiry alerts with one-click discounts", values: { free: false, starter: true, pro: true, enterprise: true } },
+  { name: "Low stock list", values: { free: false, starter: true, pro: true, enterprise: true } },
+  { name: "Your own online store with delivery and pickup orders", values: { free: false, starter: true, pro: true, enterprise: true } },
   { name: "Shop setup and product import by our team", values: { free: false, starter: false, pro: false, enterprise: true } },
   { name: "Staff training", values: { free: false, starter: false, pro: false, enterprise: true } },
-  { name: "Support", values: { free: "Email", starter: "Email & WhatsApp", pro: "Priority", enterprise: "Direct WhatsApp" } },
+  { name: "Support", values: { free: "Email & WhatsApp", starter: "Email & WhatsApp", pro: "Priority", enterprise: "Direct WhatsApp" } },
 ];
 
 function resolvePlansEndpoint(): string | null {
