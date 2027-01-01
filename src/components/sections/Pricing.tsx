@@ -39,51 +39,33 @@ const getPlanKey = (planName: string): PlanKey | null => {
 };
 
 const COMPARISON_FEATURES: ComparisonFeature[] = [
-  {
-    name: "Products limit",
-    values: { free: "Up to 500", starter: "Up to 2,000", pro: "Up to 5,000", enterprise: "Unlimited" },
-  },
-  {
-    name: "Staff accounts",
-    values: { free: "2", starter: "3", pro: "10", enterprise: "Unlimited" },
-  },
-  {
-    name: "Basic POS & GRN",
-    values: { free: true, starter: true, pro: true, enterprise: true },
-  },
-  {
-    name: "Customer Credit (Naya Potha)",
-    values: { free: "Up to 10", starter: "Unlimited", pro: "Unlimited", enterprise: "Unlimited" },
-  },
-  {
-    name: "Offline POS (PWA)",
-    values: { free: false, starter: true, pro: true, enterprise: true },
-  },
-  {
-    name: "Smart Expiry Alerts",
-    values: { free: false, starter: false, pro: true, enterprise: true },
-  },
-  {
-    name: "Full Analytics Dashboard",
-    values: { free: false, starter: false, pro: true, enterprise: true },
-  },
-  {
-    name: "Support",
-    values: {
-      free: "Community",
-      starter: "Email & WhatsApp",
-      pro: "Priority",
-      enterprise: "Direct WhatsApp",
-    },
-  },
-  {
-    name: "Shop Setup & Product Import",
-    values: { free: false, starter: false, pro: false, enterprise: true },
-  },
-  {
-    name: "Staff Training",
-    values: { free: false, starter: false, pro: false, enterprise: true },
-  },
+  { name: "Products", values: { free: "Up to 500", starter: "Up to 2,000", pro: "Up to 5,000", enterprise: "Unlimited" } },
+  { name: "Staff accounts, besides the owner", values: { free: "2", starter: "3", pro: "10", enterprise: "Unlimited" } },
+  { name: "Billing with barcode scanning", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "Item and bill discounts", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "Split payment: cash, card and credit on one bill", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "Hold a bill and finish it later", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "Returns, with refund and stock update", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "Receipts to print, save as PDF or share", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "Suppliers, purchases (GRN) and supplier payments", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "Stock count and stock history", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "Barcode label printing", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "VAT bills, tax invoices and VAT report", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "Different access for owner, admin, manager and cashier", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "Today's sales and stock totals", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "Android app", values: { free: true, starter: true, pro: true, enterprise: true } },
+  { name: "Customer credit (Naya Potha)", values: { free: "Up to 10 customers", starter: "Unlimited", pro: "Unlimited", enterprise: "Unlimited" } },
+  { name: "Sell without internet", values: { free: false, starter: true, pro: true, enterprise: true } },
+  { name: "Daily cash count for each cashier", values: { free: false, starter: true, pro: true, enterprise: true } },
+  { name: "Excel product import", values: { free: false, starter: true, pro: true, enterprise: true } },
+  { name: "Sales reports with profit, bill history and export", values: { free: false, starter: false, pro: true, enterprise: true } },
+  { name: "Sales charts", values: { free: false, starter: false, pro: true, enterprise: true } },
+  { name: "Expiry alerts with one-click discounts", values: { free: false, starter: false, pro: true, enterprise: true } },
+  { name: "Low stock list", values: { free: false, starter: false, pro: true, enterprise: true } },
+  { name: "Your own online store with delivery and pickup orders", values: { free: false, starter: false, pro: true, enterprise: true } },
+  { name: "Shop setup and product import by our team", values: { free: false, starter: false, pro: false, enterprise: true } },
+  { name: "Staff training", values: { free: false, starter: false, pro: false, enterprise: true } },
+  { name: "Support", values: { free: "Email", starter: "Email & WhatsApp", pro: "Priority", enterprise: "Direct WhatsApp" } },
 ];
 
 function resolvePlansEndpoint(): string | null {
