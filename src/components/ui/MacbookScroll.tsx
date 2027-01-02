@@ -13,6 +13,7 @@ import {
   AnimatePresence,
   MotionValue
 } from 'framer-motion';
+import { NexiaLogo } from './NexiaLogo';
 
 // --- Types & Config ---
 type DeviceType = 'desktop' | 'tablet' | 'mobile';
@@ -222,8 +223,8 @@ function DesktopMacbook({ prefersReduced }: { prefersReduced: boolean | null }) 
                             className="flex flex-col items-center gap-3 z-10 cursor-pointer group"
                             onClick={togglePower}
                           >
-                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-teal-600 flex items-center justify-center shadow-[0_0_30px_rgba(37,99,235,0.4)] border border-blue-400/30 group-hover:scale-105 transition-transform">
-                              <span className="text-3xl font-bold text-white tracking-tighter">N</span>
+                            <div className="w-14 h-14 rounded-2xl bg-[#020916] text-white flex items-center justify-center shadow-[0_0_30px_rgba(37,99,235,0.4)] border border-blue-400/30 group-hover:scale-105 transition-transform">
+                              <NexiaLogo markOnly className="h-8 w-auto" />
                             </div>
                             <span className="text-2xl font-bold tracking-tight text-white">NexiaCore OS</span>
                           </motion.div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Footer from "@/components/footer/Footer";
 import { HexagonThemeToggler } from "@/components/ui/HexagonThemeToggler";
+import { NexiaLogo } from "@/components/ui/NexiaLogo";
 import { BUSINESS } from "@/constants/business";
 
 export interface Policy {
@@ -17,7 +18,7 @@ export default function PolicyPage({ policy }: { policy: Policy }) {
     <>
       <header className="border-b border-border-main">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-5">
-          <Link href="/" className="text-lg font-bold text-text-primary">NexiaCore</Link>
+          <Link href="/" className="text-text-primary"><NexiaLogo className="h-8 w-auto" /></Link>
           <div className="flex items-center gap-4">
             <Link href="/" className={`text-sm ${link}`}>Back to the website</Link>
             <HexagonThemeToggler />

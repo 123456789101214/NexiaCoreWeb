@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HexagonThemeToggler } from '../ui/HexagonThemeToggler';
+import { NexiaLogo } from '../ui/NexiaLogo';
 
 const NAV_LINKS = [
   { name: 'Home', href: '/' },
@@ -134,12 +135,7 @@ export default function Navbar() {
           onClick={(e) => handleNavClick(e as any, '/')}
           className="flex items-center gap-2 flex-shrink-0 group relative z-10"
         >
-          <div className="w-8 h-8 bg-[var(--logo-bg)] rounded-[7px] flex items-center justify-center text-[var(--logo-text)] text-[15px] font-bold tracking-[-0.5px] transition-colors duration-300">
-            N
-          </div>
-          <span className="text-base font-bold text-text-primary transition-colors duration-[var(--transition-duration)]">
-            NexiaCore
-          </span>
+          <NexiaLogo className="h-8 w-auto text-text-primary transition-colors duration-[var(--transition-duration)]" />
         </Link>
 
         {/* CHANGED: Center Pill Nav — replaced native title with aria-label and added spring-animated inverted tooltips */}

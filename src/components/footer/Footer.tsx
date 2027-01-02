@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NexiaLogo } from "@/components/ui/NexiaLogo";
 import { BUSINESS } from "@/constants/business";
 import { refundPolicy, terms } from "@/constants/policyData";
 
@@ -11,10 +12,7 @@ export default function Footer() {
           {/* Brand Col */}
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-6 h-6 rounded bg-blue-600 flex items-center justify-center">
-                <span className="text-white font-bold text-xs">N</span>
-              </div>
-              <span className="font-bold text-lg text-white">NexiaCore</span>
+              <NexiaLogo className="h-8 w-auto text-white" />
             </Link>
             <p className="text-sm text-slate-400 mb-6 max-w-xs">
               The high-performance POS and operations platform built specifically for modern Sri Lankan retail.
